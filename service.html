@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BAKERS</title>
+    <link rel="stylesheet" href="service.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>    
+</head>
+<body>
+     <div class="container-fluid p-0">
+        <div class="row g-0">
+            <header class="header1 position-relative">
+                <!-- Carousel/Slideshow Background -->
+                <div id="navbarCarousel" class="carousel slide" data-bs-ride="carousel">
+                    <div class="carousel-inner">
+                        <!-- Slide 1 -->
+                        <div class="carousel-item active">
+                            <div class="carousel-image" style="
+                                background-image: url('./images/bg2.jpg');
+                            "></div>
+                        </div>
+                       
+                    
+                  
+
+                <!-- Navbar positioned absolutely over carousel -->
+                <nav id="mainNavbar" class="navbar navbar-expand-lg navbar-dark navbar-custom fixed-top">
+                    <div class="container">
+                        <!-- Brand -->
+                        <a style="color: yellow;" class="navbar-brand fw-bold" href="#">
+                            Baker
+                        </a>
+
+                        <!-- Toggler -->
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+
+                        <!-- Navbar Content -->
+                        <div class="collapse navbar-collapse" id="navbarNav">
+                            <!-- Navigation Links -->
+                            <ul class="navbar-nav mx-auto">
+                                <li class="nav-item">
+                                    <a class="nav-link active" href="./index.html">Home</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="./about.html">About</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="./service.html">Services</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="./product.html">Products</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="./contact.html">Contact</a>
+                                </li>
+                            </ul>
+
+                            <!-- Contact Info -->
+                            <div class="d-flex align-items-center phone-info">
+                                <svg xmlns="http://www.w3.org/2000/svg" color="yellow" width="25" height="25" fill="currentColor" 
+                                     class="bi bi-telephone me-2" viewBox="0 0 16 16">
+                                    <path d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.6 17.6 0 0 0 4.168 6.608 17.6 17.6 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.68.68 0 0 0-.58-.122l-2.19.547a1.75 1.75 0 0 1-1.657-.459L5.482 8.062a1.75 1.75 0 0 1-.46-1.657l.548-2.19a.68.68 0 0 0-.122-.58z"/>
+                                </svg>
+                                <span class="phone-number" style="color: yellow; font-weight: bold;">
+                                    Call us: 9876543210
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+
+                <!-- Hero Content Over Carousel -->
+                <div class="hero-content text-center text-white">
+                    <h2 class="r1h2">Services</h2>
+
+             <div class="links">
+            <a class="headlink" href="./index.html">Home</a>
+            <a class="headlink" href="#">/</a>
+            <a class="headlink" href="./about.html">About Us</a>
+                </div>
+            </header>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Auto-advance carousel every 5 seconds
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize carousel
+            var carousel = new bootstrap.Carousel(document.getElementById('navbarCarousel'), {
+                interval: 5000,
+                wrap: true,
+                pause: 'hover'
+            });
+            
+            // Navbar scroll effect
+            window.addEventListener('scroll', function() {
+                const navbar = document.getElementById('mainNavbar');
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+            
+            // Smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+            
+            // Order button click
+            document.querySelector('.order-btn').addEventListener('click', function() {
+                alert('Order feature coming soon!');
+            });
+            
+            // Fix for mobile responsiveness
+            function adjustCarouselHeight() {
+                const carousel = document.querySelector('.carousel');
+                const navbar = document.getElementById('mainNavbar');
+                if (window.innerWidth <= 768) {
+                    carousel.style.height = (window.innerHeight - navbar.offsetHeight) + 'px';
+                } else {
+                    carousel.style.height = '100vh';
+                }
+            }
+            
+            // Adjust on load and resize
+            adjustCarouselHeight();
+            window.addEventListener('resize', adjustCarouselHeight);
+            
+            // Fix for iOS Safari 100vh issue
+            function setVH() {
+                let vh = window.innerHeight * 0.01;
+                document.documentElement.style.setProperty('--vh', `${vh}px`);
+            }
+            
+            setVH();
+            window.addEventListener('resize', setVH);
+        });
+    </script>
+<section class="stats-section py-5" style="background: white;">
+    <div class="container">
+        <div class="row text-center">
+
+            <!-- Years Experience -->
+            <div class="col-md-3 col-sm-6 mb-4">
+                <div class="stat-box position-relative p-4 rounded-4 shadow-sm">
+                    <div class="icon-wrapper mb-3">
+                        <i class="fa-solid fa-award stat-icon"></i>
+                    </div>
+                    <h6 class="stat-label mb-3">Years Experience</h6>
+                    <h2 class="stat-number mb-0" data-count="50">0</h2>
+                    <div class="stat-subtitle text-muted">Years</div>
+                    
+                    <!-- Decorative elements -->
+                    <div class="stat-decoration-1"></div>
+                    <div class="stat-decoration-2"></div>
+                </div>
+            </div>
+
+            <!-- Skilled Professionals -->
+            <div class="col-md-3 col-sm-6 mb-4">
+                <div class="stat-box position-relative p-4 rounded-4 shadow-sm">
+                    <div class="icon-wrapper mb-3">
+                        <i class="fa-solid fa-users stat-icon"></i>
+                    </div>
+                    <h6 class="stat-label mb-3">Skilled Professionals</h6>
+                    <h2 class="stat-number mb-0" data-count="175">0</h2>
+                    <div class="stat-subtitle text-muted">Experts</div>
+                    
+                    <!-- Decorative elements -->
+                    <div class="stat-decoration-1"></div>
+                    <div class="stat-decoration-2"></div>
+                </div>
+            </div>
+
+            <!-- Total Products -->
+            <div class="col-md-3 col-sm-6 mb-4">
+                <div class="stat-box position-relative p-4 rounded-4 shadow-sm">
+                    <div class="icon-wrapper mb-3">
+                        <i class="fa-solid fa-bread-slice stat-icon"></i>
+                    </div>
+                    <h6 class="stat-label mb-3">Total Products</h6>
+                    <h2 class="stat-number mb-0" data-count="135">0</h2>
+                    <div class="stat-subtitle text-muted">Delicacies</div>
+                    
+                    <!-- Decorative elements -->
+                    <div class="stat-decoration-1"></div>
+                    <div class="stat-decoration-2"></div>
+                </div>
+            </div>
+
+            <!-- Order Everyday -->
+            <div class="col-md-3 col-sm-6 mb-4">
+                <div class="stat-box position-relative p-4 rounded-4 shadow-sm">
+                    <div class="icon-wrapper mb-3">
+                        <i class="fa-solid fa-cart-shopping stat-icon"></i>
+                    </div>
+                    <h6 class="stat-label mb-3">Order Everyday</h6>
+                    <h2 class="stat-number mb-0" data-count="9357">0</h2>
+                    <div class="stat-subtitle text-muted">Daily Orders</div>
+                    
+                    <!-- Decorative elements -->
+                    <div class="stat-decoration-1"></div>
+                    <div class="stat-decoration-2"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<script>
+    // Animated Counter Function
+    function animateCounter() {
+        const statNumbers = document.querySelectorAll('.stat-number');
+        
+        statNumbers.forEach(stat => {
+            const target = parseInt(stat.getAttribute('data-count'));
+            const duration = 2000; // 2 seconds
+            const increment = target / (duration / 16); // 60fps
+            let current = 0;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                
+                if (current >= target) {
+                    stat.textContent = target.toLocaleString();
+                    clearInterval(timer);
+                    stat.classList.add('animated');
+                } else {
+                    stat.textContent = Math.floor(current).toLocaleString();
+                }
+            }, 16);
+        });
+    }
+    
+    // Intersection Observer to trigger animation when section is in view
+    document.addEventListener('DOMContentLoaded', function() {
+        const statsSection = document.querySelector('.stats-section');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.5 // Trigger when 50% of section is visible
+        });
+        
+        if (statsSection) {
+            observer.observe(statsSection);
+        }
+        
+        // Add hover sound effect (optional)
+        const statBoxes = document.querySelectorAll('.stat-box');
+        
+        statBoxes.forEach(box => {
+            box.addEventListener('mouseenter', function() {
+                // Add subtle visual feedback
+                this.style.transform = 'translateY(-10px)';
+            });
+            
+            box.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+        
+        // Optional: Add click effect
+        statBoxes.forEach(box => {
+            box.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 150);
+            });
+        });
+    });
+    
+    // Reset animation on window resize for better responsiveness
+    let resizeTimer;
+    window.addEventListener('resize', function() {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function() {
+            const statNumbers = document.querySelectorAll('.stat-number');
+            statNumbers.forEach(stat => {
+                const target = stat.getAttribute('data-count');
+                stat.textContent = target;
+            });
+        }, 250);
+    });
+</script>
+
+<!-- Font Awesome CDN (if not already included) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+  <div class="container py-5 mt-5">
+    <div class="row align-items-center">
+        
+        <div class="col-md-6">
+            <h6 style="color: #f8a100; font-weight:600">// OUR SERVICES</h6>
+            <h1 style="font-weight: 700;">What Do We Offer For You?</h1>
+            <p style="color:#555;">
+                Tempor erat elitr rebum at clita. Diam dolor diam ipsum sit. 
+                Aliqu diam amet diam et eos. Clita erat ipsum et lorem et sit.
+            </p>
+
+            <div class="row mt-4">
+                
+                <div class="col-6 mb-4">
+                    <div style="display:flex; align-items:center;">
+                        <div style="background:#f8a100; padding:12px; border-radius:50%; margin-right:12px;">
+                            <i class="bi bi-star-fill" style="color:white; font-size:20px;"></i>
+                        </div>
+                        <div>
+                            <h5 style="font-weight:600;">Quality Products</h5>
+                            <p style="font-size:14px; color:#555;">Magna sea eos sit dolor ipsum amet</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-6 mb-4">
+                    <div style="display:flex; align-items:center;">
+                        <div style="background:#f8a100; padding:12px; border-radius:50%; margin-right:12px;">
+                            <i class="bi bi-gear-fill" style="color:white; font-size:20px;"></i>
+                        </div>
+                        <div>
+                            <h5 style="font-weight:600;">Custom Products</h5>
+                            <p style="font-size:14px; color:#555;">Magna sea eos sit dolor ipsum amet</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-6 mb-4">
+                    <div style="display:flex; align-items:center;">
+                        <div style="background:#f8a100; padding:12px; border-radius:50%; margin-right:12px;">
+                            <i class="bi bi-cart-fill" style="color:white; font-size:20px;"></i>
+                        </div>
+                        <div>
+                            <h5 style="font-weight:600;">Online Order</h5>
+                            <p style="font-size:14px; color:#555;">Magna sea eos sit dolor ipsum amet</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-6 mb-4">
+                    <div style="display:flex; align-items:center;">
+                        <div style="background:#f8a100; padding:12px; border-radius:50%; margin-right:12px;">
+                            <i class="bi bi-truck" style="color:white; font-size:20px;"></i>
+                        </div>
+                        <div>
+                            <h5 style="font-weight:600;">Home Delivery</h5>
+                            <p style="font-size:14px; color:#555;">Magna sea eos sit dolor ipsum amet</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+       
+        <div class="col-md-6 position-relative mt-4 mt-md-0">
+
+            <div style="
+                width: 200px; 
+                height: 350px; 
+                background:#c7ad89; 
+                position:absolute;
+                right:150px;
+                top:70px;
+                border-radius:12px;
+                z-index:0;">
+            </div>
+
+          
+            <img src="./images/mufi.jpeg" 
+                alt="Muffins"
+                style="width:260px; border-radius:12px; position:relative; z-index:1;">
+            
+           
+            <img src="./images/bread2.jpeg" 
+                alt="Bread"
+                style="width:260px; border-radius:12px; position:absolute; right:0; top:140px; z-index: 2;">
+        </div>
+  
+    </div>
+</div>
+    <footer class="footer">
+        <div class="footer-box">
+            <h3>Baker</h3>
+            <p>📍 Kottakkal, Malappuram, kerala</p>
+            <p>📞 +91 9876543210</p>
+            <p>✉ Baker@gmail.com</p>
+
+            <div class="social-icons">
+                <span>🐦</span>
+                <span>📘</span>
+                <span>▶️</span>
+                <span>💼</span>
+            </div>
+        </div>
+
+        <div class="footer-box">
+            <h3>Quick Links</h3>
+            <ul>
+                <li>›
+                    <a href="./index.html">Home</a>
+                </li>
+                <li>›
+                    <a href="./about.html">About us</a>
+                </li>
+                <li>›
+                    <a href="./service.html">Services</a>
+                </li>
+                <li>›
+                    <a href="./product.html">Products</a>
+                </li>
+                <li>›
+                    <a href="./contact.html">Contact</a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="footer-box">
+            <h3>Photo Gallery</h3>
+            <div class="gallery">
+                <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80" alt="bread">
+                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-1.2.1&auto=format&fit=crop&w-300&q=80" alt="cake">
+                <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80" alt="cookies">
+                <img src="https://images.unsplash.com/photo-1541783245831-57d6fb0926d3?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80" alt="muffin">
+                <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80" alt="bread">
+                <img src="https://images.unsplash.com/photo-1568254183919-78a4f43a2877?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80" alt="bakery">
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
